@@ -1,1 +1,277 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reactievergelijkingen oefenen</title>
+<style>
+:root{--bg:#f0f4ff;--card:#fff;--a:#1d6ef5;--a2:#38bdf8;--text:#111827;--muted:#6b7280;--border:#c7d2e8;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--acc:#e8470a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);font-size:20px;padding-bottom:60px}
+.hero{background:linear-gradient(160deg,#070d1f,#0a2a5a);padding:36px 20px;text-align:center;color:#fff}
+.hero h1{font-size:2.2rem}.hero h1 span{color:var(--a2)}
+.hero p{opacity:.75;margin-top:8px;font-size:1rem}
+.main,#name-screen{max-width:780px;margin:0 auto;padding:26px 20px}
+#name-screen{text-align:center}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:28px;margin-bottom:22px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.card h2{margin-bottom:8px}.card p{font-size:1rem;color:#374151;line-height:1.6}
+#name{width:100%;font-family:inherit;font-size:1.2rem;padding:12px 16px;border:2px solid var(--border);border-radius:10px;margin:16px 0}
+.btn{font-family:inherit;font-size:1.05rem;font-weight:700;padding:13px 30px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;cursor:pointer}
+.btn:disabled{background:var(--border);color:var(--muted);cursor:default}
+.btn.ghost{background:var(--card);color:var(--text);border:2px solid var(--border)}
+.btn.ghost:disabled{opacity:.3}
+.lvl{display:block;width:100%;text-align:left;margin-bottom:12px;padding:16px 20px}
+.lvl small{display:block;font-weight:400;font-size:.9rem;opacity:.85;margin-top:3px}
+.prog{display:flex;justify-content:space-between;font-size:1rem;font-weight:700;margin-bottom:8px}
+.track{height:8px;background:var(--border);border-radius:4px;margin-bottom:22px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--acc),#f5a623);transition:width .4s}
+.tag{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--acc);margin-bottom:14px}
+.eqwrap{background:#060e22;border-radius:14px;padding:26px 16px;margin-bottom:22px;overflow-x:auto}
+.eq{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:#fff;font-size:1.6rem}
+.term{display:flex;align-items:baseline;gap:6px}
+.arrow{color:#f5a623;font-weight:700}.plus{opacity:.5}
+sub{font-size:.65em}
+.cin,.fin{font-family:inherit;font-weight:700;text-align:center;border-radius:8px;border:2px solid var(--border);background:#fff;color:var(--text);font-size:1.3rem;height:44px}
+.cin{width:70px}.fin{width:170px}
+.cin::-webkit-outer-spin-button,.cin::-webkit-inner-spin-button{-webkit-appearance:none}
+.cin{-moz-appearance:textfield}
+.eqwrap .cin{background:rgba(56,189,248,.12);border:2px dashed var(--a2);color:#fff;height:40px;width:64px}
+.cin:focus,.fin:focus{outline:none;border-color:var(--a);border-style:solid}
+.good{background:var(--okbg)!important;border:2px solid var(--ok)!important;color:var(--ok)!important}
+.eqwrap .good{background:rgba(21,128,61,.25)!important;border-color:#22c55e!important;color:#22c55e!important}
+.bad{background:var(--badbg)!important;border:2px solid var(--bad)!important;color:var(--bad)!important}
+.eqwrap .bad{background:rgba(185,28,28,.25)!important;border-color:#f87171!important;color:#f87171!important}
+.story{background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:16px 20px;font-size:1.15rem;line-height:1.6;margin-bottom:20px}
+.sidehd{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:14px 0 8px}
+.grp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f8faff;border:1.5px solid var(--border);border-radius:12px;padding:10px 16px;margin-bottom:10px}
+.grp .nm{flex:1;min-width:140px;font-weight:700;font-size:1rem}
+.fb{min-height:30px;font-weight:700;margin:12px 0 4px;font-size:1rem}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.uitleg{display:none;background:#eff6ff;border:2px solid #93c5fd;border-radius:12px;padding:14px 18px;font-size:1rem;color:#1e3a8a;line-height:1.7;margin-top:10px}
+.uitleg.show{display:block}
+.nav{display:flex;justify-content:space-between}
+.rule{background:#060e22;color:#e2e8f0;border-radius:12px;padding:14px 18px;margin-top:14px;text-align:left;line-height:1.9;font-size:1rem}
+.score{display:none;text-align:center;padding:30px 0}.score.show{display:block}
+.circle{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#f5a623);color:#fff;font-size:2.6rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.lb{text-align:left}.lb h3{margin:12px 0 6px;font-size:1rem;color:var(--muted)}
+.row{display:flex;gap:12px;padding:8px 10px;border-radius:8px;font-size:1rem}
+.row:nth-child(odd){background:var(--bg)}.row .n{flex:1;font-weight:700}.me{color:var(--a)}
+.bd{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:1rem}
+</style>
+</head>
+<body>
+<div class="hero"><h1>Reactie<span>vergelijkingen</span></h1><p>Oefen met het kloppend maken en opstellen van reactievergelijkingen</p></div>
 
+<div id="name-screen">
+  <div class="card">
+    <h2>👋 Welkom!</h2>
+    <p>Vul je naam in en kies je level.</p>
+    <input id="name" type="text" placeholder="Jouw naam..." maxlength="30" oninput="setLv()">
+    <button class="btn lvl" id="l1" onclick="startQuiz(1)" disabled>Level 1: coëfficiënten invullen<small>De formules staan er al, jij maakt de vergelijking kloppend.</small></button>
+    <button class="btn lvl" id="l2" onclick="startQuiz(2)" disabled>Level 2: reactievergelijking opstellen<small>Uit een tekst haal je de formules en maak je de vergelijking kloppend.</small></button>
+  </div>
+  <div class="card lb" id="lb-home-card" style="display:none"><h2>🏆 Scorebord</h2><div id="lb-home"></div></div>
+</div>
+
+<div id="quiz" style="display:none"><div class="main">
+  <div class="prog"><span id="pt"></span><span id="sc"></span></div>
+  <div class="track"><div class="fill" id="pf" style="width:0"></div></div>
+  <div id="area"></div>
+  <div class="score" id="score">
+    <div class="circle" id="fn">0</div>
+    <h2 id="ft" style="margin-bottom:8px"></h2>
+    <p id="fm" style="margin-bottom:22px"></p>
+    <div class="card" id="bd" style="text-align:left"></div>
+    <div class="card lb" id="lb-end-card" style="display:none"><h2>🏆 Scorebord</h2><div id="lb-end"></div></div>
+    <button class="btn" onclick="restart()">🔄 Opnieuw spelen</button>
+    <button class="btn ghost" onclick="goHome()" style="margin-left:8px">← Terug</button>
+  </div>
+</div></div>
+
+<script>
+// Optioneel gedeeld scorebord via JSONBin.io. Laat leeg om zonder scorebord te werken.
+const JSONBIN_ID = '';
+const JSONBIN_KEY = '';
+
+// Level 1: t = [formule, zijde (r/p), coëfficiënt]
+const PH1 = [
+ { label:'Synthese en ontleding', icon:'🧪',
+   intro:'Bij een <strong>synthese</strong> ontstaat uit twee stoffen één nieuwe stof. Bij een <strong>ontleding</strong> valt één stof uiteen. Het aantal atomen van elk element moet links en rechts gelijk zijn.',
+   rule:'Tip: begin met het element dat in de meeste stoffen voorkomt en laat O2 en H2 voor het laatst.',
+   qs:[
+    {n:'Water maken', t:[['H2','r',2],['O2','r',1],['H2O','p',2]], u:'2H2 + O2 → 2H2O\nH: 2×2 = 2×2 · O: 1×2 = 2×1 ✓'},
+    {n:'Keukenzout maken', t:[['Na','r',2],['Cl2','r',1],['NaCl','p',2]], u:'2Na + Cl2 → 2NaCl\nNa: 2 = 2 · Cl: 1×2 = 2×1 ✓'},
+    {n:'Magnesium verbranden', t:[['Mg','r',2],['O2','r',1],['MgO','p',2]], u:'2Mg + O2 → 2MgO\nMg: 2 = 2 · O: 1×2 = 2×1 ✓'},
+    {n:'Roesten van ijzer', t:[['Fe','r',4],['O2','r',3],['Fe2O3','p',2]], u:'4Fe + 3O2 → 2Fe2O3\nFe: 4 = 2×2 · O: 3×2 = 2×3 ✓'},
+    {n:'Aluminium en zuurstof', t:[['Al','r',4],['O2','r',3],['Al2O3','p',2]], u:'4Al + 3O2 → 2Al2O3\nAl: 4 = 2×2 · O: 3×2 = 2×3 ✓'},
+    {n:'Ammoniak maken', t:[['N2','r',1],['H2','r',3],['NH3','p',2]], u:'N2 + 3H2 → 2NH3\nN: 1×2 = 2×1 · H: 3×2 = 2×3 ✓'},
+    {n:'Water ontleden', t:[['H2O','r',2],['H2','p',2],['O2','p',1]], u:'2H2O → 2H2 + O2\nH: 2×2 = 2×2 · O: 2×1 = 1×2 ✓'},
+    {n:'Kaliumchloraat ontleden', t:[['KClO3','r',2],['KCl','p',2],['O2','p',3]], u:'2KClO3 → 2KCl + 3O2\nK: 2 = 2 · Cl: 2 = 2 · O: 2×3 = 3×2 ✓'}
+   ]},
+ { label:'Metalen, zuren en basen', icon:'⚗️',
+   intro:'Hier reageren metalen met water of zuren, en zuren met basen. Let op haakjes: in Ca(OH)2 zitten <strong>2</strong> O-atomen en <strong>2</strong> H-atomen.',
+   rule:'Tip: behandel een groep zoals OH of SO4 die links en rechts hetzelfde blijft als één geheel.',
+   qs:[
+    {n:'Zink in zoutzuur', t:[['Zn','r',1],['HCl','r',2],['ZnCl2','p',1],['H2','p',1]], u:'Zn + 2HCl → ZnCl2 + H2\nCl: 2 = 2 · H: 2 = 2 ✓'},
+    {n:'Natrium in water', t:[['Na','r',2],['H2O','r',2],['NaOH','p',2],['H2','p',1]], u:'2Na + 2H2O → 2NaOH + H2\nNa: 2 = 2 · H: 2×2 = 2×1+2 · O: 2 = 2 ✓'},
+    {n:'Calcium in water', t:[['Ca','r',1],['H2O','r',2],['Ca(OH)2','p',1],['H2','p',1]], u:'Ca + 2H2O → Ca(OH)2 + H2\nH: 2×2 = 2+2 · O: 2 = 2 ✓'},
+    {n:'Aluminium in zoutzuur', t:[['Al','r',2],['HCl','r',6],['AlCl3','p',2],['H2','p',3]], u:'2Al + 6HCl → 2AlCl3 + 3H2\nAl: 2 = 2 · Cl: 6 = 2×3 · H: 6 = 3×2 ✓'},
+    {n:'Neutralisatie', t:[['HCl','r',1],['NaOH','r',1],['NaCl','p',1],['H2O','p',1]], u:'HCl + NaOH → NaCl + H2O\nAlle atomen komen links en rechts 1 keer voor ✓'},
+    {n:'Zwavelzuur en natronloog', t:[['H2SO4','r',1],['NaOH','r',2],['Na2SO4','p',1],['H2O','p',2]], u:'H2SO4 + 2NaOH → Na2SO4 + 2H2O\nNa: 2 = 2 · H: 2+2 = 2×2 · O: 4+2 = 4+2 ✓'}
+   ]}
+];
+
+// Level 2: t = [naam, zijde (r/p), formule, coëfficiënt]; h = hulp bij de formule
+const PH2 = [
+ { label:'Reactievergelijking opstellen', icon:'📝',
+   intro:'Lees de tekst, bepaal bij elke stof de <strong>formule</strong> en maak de vergelijking daarna <strong>kloppend</strong> met coëfficiënten.',
+   rule:'Let op: H2, N2, O2, F2, Cl2, Br2 en I2 komen voor als <em>moleculen</em> met 2 atomen (de tekst zegt dan vaak "gas").<br>Typ een formule zonder subscript, bijvoorbeeld H2O of Ca(OH)2. Let op hoofdletters!',
+   qs:[
+    {n:'Water maken', text:'Waterstofgas reageert met zuurstofgas. Er ontstaat water.', t:[['waterstofgas','r','H2',2],['zuurstofgas','r','O2',1],['water','p','H2O',2]]},
+    {n:'Keukenzout maken', text:'Natrium reageert met chloorgas. Er ontstaat natriumchloride.', t:[['natrium','r','Na',2],['chloorgas','r','Cl2',1],['natriumchloride','p','NaCl',2]]},
+    {n:'Magnesium verbranden', text:'Magnesium verbrandt in zuurstofgas. Er ontstaat magnesiumoxide.', t:[['magnesium','r','Mg',2],['zuurstofgas','r','O2',1],['magnesiumoxide','p','MgO',2]]},
+    {n:'Koper en zuurstof', text:'Koper reageert met zuurstofgas tot koper(II)oxide.', t:[['koper','r','Cu',2],['zuurstofgas','r','O2',1],['koper(II)oxide','p','CuO',2]], h:'koper(II) betekent: Cu met lading 2+. Oxide heeft lading 2−. Verhouding 1 : 1, dus CuO.'},
+    {n:'Roesten', text:'IJzer reageert met zuurstofgas tot ijzer(III)oxide.', t:[['ijzer','r','Fe',4],['zuurstofgas','r','O2',3],['ijzer(III)oxide','p','Fe2O3',2]], h:'ijzer(III) betekent: Fe met lading 3+. Oxide heeft lading 2−. Verhouding 2 : 3, dus Fe2O3.'},
+    {n:'Ammoniak maken', text:'Stikstofgas reageert met waterstofgas. Er ontstaat ammoniak.', t:[['stikstofgas','r','N2',1],['waterstofgas','r','H2',3],['ammoniak','p','NH3',2]]},
+    {n:'Water ontleden', text:'Water wordt ontleed door elektrolyse. Er ontstaan waterstofgas en zuurstofgas.', t:[['water','r','H2O',2],['waterstofgas','p','H2',2],['zuurstofgas','p','O2',1]]},
+    {n:'Methaan verbranden', text:'Methaan verbrandt volledig in zuurstofgas. Er ontstaan koolstofdioxide en water.', t:[['methaan','r','CH4',1],['zuurstofgas','r','O2',2],['koolstofdioxide','p','CO2',1],['water','p','H2O',2]]},
+    {n:'Propaan verbranden', text:'Propaan verbrandt volledig in zuurstofgas. Er ontstaan koolstofdioxide en water.', t:[['propaan','r','C3H8',1],['zuurstofgas','r','O2',5],['koolstofdioxide','p','CO2',3],['water','p','H2O',4]]},
+    {n:'Zink in zoutzuur', text:'Zink reageert met zoutzuur (een oplossing van waterstofchloride). Er ontstaan zinkchloride en waterstofgas.', t:[['zink','r','Zn',1],['waterstofchloride','r','HCl',2],['zinkchloride','p','ZnCl2',1],['waterstofgas','p','H2',1]], h:'zink: Zn met lading 2+, chloride: Cl met lading 1−. Verhouding 1 : 2, dus ZnCl2.'},
+    {n:'Neutralisatie', text:'Natriumhydroxide reageert met waterstofchloride. Er ontstaan natriumchloride en water.', t:[['natriumhydroxide','r','NaOH',1],['waterstofchloride','r','HCl',1],['natriumchloride','p','NaCl',1],['water','p','H2O',1]]},
+    {n:'Kalk branden', text:'Calciumcarbonaat ontleedt bij verhitten. Er ontstaan calciumoxide en koolstofdioxide.', t:[['calciumcarbonaat','r','CaCO3',1],['calciumoxide','p','CaO',1],['koolstofdioxide','p','CO2',1]], h:'carbonaat is CO3 (lading 2−), oxide is O (lading 2−), calcium is Ca (lading 2+).'}
+   ]}
+];
+
+let level=1, P=PH1, Q=[], qi=0, score=0, ps=[], st={}, name='', scores=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>s.replace(/([A-Za-z)])(\d+)/g,'$1<sub>$2</sub>');
+const norm=s=>s.trim().replace(/\s+/g,'').replace(/[₀-₉]/g,c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c));
+const cIdx=()=>level===1?2:3;
+const configured=()=>JSONBIN_ID&&JSONBIN_KEY;
+const fields=q=>q.t.flatMap((x,i)=>level===1?['c'+i]:['f'+i,'c'+i]);
+const exp=(q,id)=>{const i=+id.slice(1);return id[0]==='c'?q.t[i][cIdx()]:q.t[i][2];};
+const maxScore=()=>Q.reduce((s,q)=>s+fields(q).length,0);
+const eqStr=q=>{const f=s=>q.t.map(x=>x[1]===s?(x[cIdx()]>1?x[cIdx()]:'')+(level===1?x[0]:x[2]):'').filter(Boolean).map(fmt).join(' + ');return f('r')+' → '+f('p');};
+
+function setLv(){const ok=$('name').value.trim().length>=2;$('l1').disabled=$('l2').disabled=!ok;}
+
+function build(){Q=[];P.forEach((p,pi)=>p.qs.forEach((q,i)=>Q.push({...q,pi,first:i===0})));}
+
+function render(){
+  if(qi>=Q.length){showScore();return;}
+  const q=Q[qi],p=P[q.pi];
+  st={};fields(q).forEach(id=>st[id]={lock:false,err:false});
+  const intro=q.first?`<div class="card" style="text-align:center"><h2>${p.icon} ${p.label}</h2><p>${p.intro}</p><div class="rule">${fmt(p.rule)}</div></div>`:'';
+  let body;
+  if(level===1){
+    const term=(x,i)=>`<span class="term"><input class="cin" id="c${i}" type="number" min="1" max="20" inputmode="numeric" oninput="upd(this)" onkeydown="if(event.key==='Enter')check()"><span>${fmt(x[0])}</span></span>`;
+    const side=s=>q.t.map((x,i)=>x[1]===s?term(x,i):'').filter(Boolean).join('<span class="plus"> + </span>');
+    body=`<div class="eqwrap"><div class="eq">${side('r')}<span class="arrow">→</span>${side('p')}</div></div>
+     <p style="font-size:1rem;margin-bottom:16px">Vul voor elke stof de juiste coëfficiënt in (typ ook een 1 als er geen coëfficiënt nodig is) en klik op <strong>Controleer</strong>.</p>`;
+  }else{
+    const rows=s=>q.t.map((x,i)=>x[1]===s?`<div class="grp"><span class="nm">${esc(x[0])}</span>
+      <input class="cin" id="c${i}" type="number" min="1" max="20" inputmode="numeric" placeholder="coëff." oninput="upd(this)" onkeydown="if(event.key==='Enter')check()">
+      <input class="fin" id="f${i}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="formule" oninput="upd(this)" onkeydown="if(event.key==='Enter')check()"></div>`:'').join('');
+    body=`<div class="story">${esc(q.text)}</div>
+     <div class="sidehd">Beginstoffen (links van de pijl)</div>${rows('r')}
+     <div class="sidehd">Reactieproducten (rechts van de pijl)</div>${rows('p')}
+     <div class="eqwrap" style="margin-top:16px"><div class="eq" id="prev"></div></div>`;
+  }
+  $('area').innerHTML=`${intro}<div class="card"><div class="tag">${p.icon} ${q.n}</div>${body}
+   <button class="btn" id="chk" onclick="check()" disabled>Controleer →</button>
+   <div class="fb" id="fb"></div><div class="uitleg" id="ut"></div></div>
+   <div class="nav"><button class="btn ghost" onclick="qi--;render()" ${qi===0?'disabled':''}>← Vorige</button>
+   <button class="btn" id="nx" onclick="qi++;render();scrollTo({top:0})" disabled>Volgende →</button></div>`;
+  if(level===2)preview();
+  $('pt').textContent=`Vraag ${qi+1} / ${Q.length}`;
+  $('pf').style.width=(qi/Q.length*100)+'%';
+  $('sc').textContent=`Score: ${score} — ${name}`;
+}
+
+function preview(){
+  const q=Q[qi];
+  const side=s=>q.t.map((x,i)=>{if(x[1]!==s)return '';const f=norm($('f'+i).value);return esc($('c'+i).value||'?')+' '+(f?fmt(esc(f)):'?');}).filter(Boolean).join(' <span class="plus">+</span> ');
+  $('prev').innerHTML=side('r')+' <span class="arrow">→</span> '+side('p');
+}
+
+function upd(el){
+  el.classList.remove('bad');
+  if(level===2)preview();
+  const q=Q[qi];
+  $('chk').disabled=fields(q).some(id=>!st[id].lock&&(!$(id).value.trim()||$(id).classList.contains('bad')));
+}
+
+function check(){
+  const q=Q[qi];
+  if($('chk').disabled||$('chk').style.display==='none')return;
+  let wrong=false;
+  fields(q).forEach(id=>{
+    const s=st[id];if(s.lock)return;
+    const el=$(id),e=exp(q,id);
+    const ok=id[0]==='c'?parseInt(el.value,10)===e:norm(el.value)===e;
+    if(ok){s.lock=true;el.disabled=true;el.classList.add('good');if(!s.err){score++;ps[q.pi]++;}}
+    else{wrong=true;s.err=true;el.classList.add('bad');}
+  });
+  $('sc').textContent=`Score: ${score} — ${name}`;
+  const fb=$('fb');
+  if(wrong){fb.textContent='✗ Niet helemaal: verbeter de rode velden.';fb.className='fb no';$('chk').disabled=true;}
+  else{
+    $('chk').style.display='none';
+    fb.textContent=Object.values(st).some(s=>s.err)?'✓ Reactie klopt, goed volgehouden!':'✓ Perfect, in één keer goed!';
+    fb.className='fb ok';
+    const extra=level===1?fmt(q.u).replace(/\n/g,'<br>'):'<strong>'+eqStr(q)+'</strong>'+(q.h?'<br>'+fmt(q.h):'');
+    $('ut').innerHTML='<strong>Uitleg:</strong><br>'+extra;
+    $('ut').classList.add('show');$('nx').disabled=false;
+  }
+}
+
+async function showScore(){
+  $('area').style.display='none';$('score').classList.add('show');
+  const m=maxScore(),pct=score/m;
+  $('fn').textContent=score;$('pt').textContent='Klaar!';$('pf').style.width='100%';
+  const T=['Blijf oefenen! 💪','Goed bezig! 👍','Heel goed! 🎯','Uitstekend! 🏆'];
+  const M=['Herhaal eerst hoe je atomen links en rechts telt en probeer opnieuw.','Je begrijpt de basis, oefen nog wat verder.','Bijna perfect, nog een paar details.','Je kunt reactievergelijkingen feilloos opstellen en kloppend maken!'];
+  const k=pct<.5?0:pct<.7?1:pct<.9?2:3;
+  $('ft').textContent=T[k];$('fm').textContent=M[k];
+  const tot=P.map(p=>p.qs.reduce((s,q)=>s+q.t.length*(level===1?1:2),0));
+  $('bd').innerHTML=P.map((p,i)=>`<div class="bd"><span>${p.icon} ${p.label}</span><span>${ps[i]} / ${tot[i]}</span></div>`).join('')+`<div class="bd"><strong>Totaal level ${level}</strong><strong>${score} / ${m}</strong></div>`;
+  if(configured()){await saveScore(score,m);renderLB('lb-end',[level]);}
+}
+
+function startQuiz(lv){
+  const n=$('name').value.trim();if(n.length<2)return;
+  name=n;level=lv;P=lv===1?PH1:PH2;
+  $('name-screen').style.display='none';$('quiz').style.display='';
+  build();restart();
+}
+function restart(){qi=0;score=0;ps=P.map(()=>0);$('score').classList.remove('show');$('area').style.display='';render();}
+function goHome(){$('quiz').style.display='none';$('name-screen').style.display='';$('area').style.display='';$('score').classList.remove('show');loadLB();}
+
+// Scorebord (per level)
+async function fetchScores(){
+  try{
+    const r=await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_ID}/latest`,{headers:{'X-Master-Key':JSONBIN_KEY}});
+    const d=await r.json();scores=Array.isArray(d.record?.scores)?d.record.scores:[];
+  }catch(e){scores=[];}
+}
+async function saveScore(sc,max){
+  const e={name,level,score:sc,max,pct:Math.round(sc/max*100)};
+  await fetchScores();
+  const best={};
+  [...scores,e].forEach(s=>{const k=s.name+'|'+(s.level||1);if(!best[k]||s.pct>best[k].pct)best[k]=s;});
+  scores=Object.values(best).sort((a,b)=>b.pct-a.pct||b.score-a.score);
+  try{await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_ID}`,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':JSONBIN_KEY},body:JSON.stringify({scores})});}catch(e){}
+}
+function renderLB(id,lvls){
+  $(id+'-card').style.display='';
+  $(id).innerHTML=lvls.map(lv=>{
+    const l=scores.filter(s=>(s.level||1)===lv);
+    return (lvls.length>1?`<h3>Level ${lv}</h3>`:'')+(l.length?l.map((s,i)=>`<div class="row"><span>${['🥇','🥈','🥉'][i]||(i+1)+'.'}</span><span class="n ${s.name===name?'me':''}">${esc(s.name)}</span><span>${s.score}/${s.max}</span><span>${s.pct}%</span></div>`).join(''):'<p>Nog geen scores.</p>');
+  }).join('');
+}
+async function loadLB(){if(configured()){await fetchScores();renderLB('lb-home',[1,2]);}}
+loadLB();
+</script>
+</body>
+</html>
